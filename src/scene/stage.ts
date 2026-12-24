@@ -414,10 +414,14 @@ export function applyStageAtTime(
   } else {
     scene.background = _color.clone();
   }
+  const portraitPullback =
+    camera.aspect < 1.0 ? Math.min(2.05, 1.0 + (1.0 - camera.aspect) * 2.05) : 1.0;
+
   if (scene.fog instanceof THREE.FogExp2) {
-    scene.fog.color.copy(_color);
-    scene.fog.density =
+    const baseDensity =
       shot.scene === 'void_pod' || shot.scene === 'multiverse' ? 0.015 : 0.026;
+    scene.fog.color.copy(_color);
+    scene.fog.density = baseDensity / Math.sqrt(portraitPullback);
     stage.globals.uFogDensity.value = scene.fog.density;
   }
 
@@ -471,11 +475,24 @@ export function applyStageAtTime(
     const sx = (Math.sin(t * 61.3) * 0.55 + Math.cos(t * 43.1) * 0.45) * shakePower * 0.35;
     const sy = (Math.cos(t * 53.7) * 0.55 + Math.sin(t * 37.9) * 0.45) * shakePower * 0.3;
 
-    camera.position.set(cam.position.x + sx, cam.position.y + sy, cam.position.z);
+    // Pull camera smoothly along look ray in 9:16 portrait so full hero casts stay inside frame
+    const rawDx = cam.position.x - cam.target.x;
+    const rawDy = cam.position.y - cam.target.y;
+    const rawDz = cam.position.z - cam.target.z;
+    const px = cam.target.x + rawDx * portraitPullback + sx;
+    const py = Math.max(stage.groundMesh.visible ? 0.45 : -20, cam.target.y + rawDy * portraitPullback + sy);
+    const pz = cam.target.z + rawDz * portraitPullback;
+
+    const targetFov =
+      camera.aspect < 1.0
+        ? Math.min(56, cam.fov + (1.0 - camera.aspect) * 26)
+        : cam.fov;
+
+    camera.position.set(px, py, pz);
     camera.lookAt(cam.target.x, cam.target.y, cam.target.z);
     camera.rotateZ(THREE.MathUtils.degToRad(cam.rollDeg) + shakePower * 0.08 * Math.sin(t * 47));
-    if (Math.abs(camera.fov - cam.fov) > 0.05) {
-      camera.fov = cam.fov;
+    if (Math.abs(camera.fov - targetFov) > 0.05) {
+      camera.fov = targetFov;
       camera.updateProjectionMatrix();
     }
     if (options.controlsTarget) {

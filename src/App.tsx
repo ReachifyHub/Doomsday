@@ -91,20 +91,23 @@ export default function App() {
   }, []);
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#111319]">
-      {/* Isolated WebGL canvas mount container (never torn down by HUD re-renders) */}
-      <div
-        ref={mountRef}
-        className="absolute inset-0 h-full w-full"
-        aria-label="Interactive 3D comic-halftone storyboard animation"
-      />
+    <main className="relative flex h-screen w-screen items-center justify-center overflow-hidden bg-[#0a0c10]">
+      {/* Centered 9:16 portrait Reel viewport matching the rendered 1080x1920 video */}
+      <div className="relative aspect-[9/16] h-full max-w-full overflow-hidden bg-[#111319] shadow-[0_0_60px_rgba(0,0,0,0.75)]">
+        {/* Isolated WebGL canvas mount container (never torn down by HUD re-renders) */}
+        <div
+          ref={mountRef}
+          className="absolute inset-0 h-full w-full"
+          aria-label="Interactive 3D comic-halftone portrait reel animation"
+        />
 
-      <ComicOverlay
-        snapshot={snapshot}
-        showCaptions={showCaptions}
-        dockExpanded={dockExpanded}
-        onStartPlayback={() => engineRef.current?.play()}
-      />
+        <ComicOverlay
+          snapshot={snapshot}
+          showCaptions={showCaptions}
+          dockExpanded={dockExpanded}
+          onStartPlayback={() => engineRef.current?.play()}
+        />
+      </div>
 
       <ControlDock
         snapshot={snapshot}

@@ -27,14 +27,14 @@
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.01em;
-  line-height: 1.08;
+  line-height: 1.15;
   text-shadow:
-    -3px -3px 0 #111111,
-    3px -3px 0 #111111,
-    -3px 3px 0 #111111,
-    3px 3px 0 #111111,
-    0 4px 0 #111111,
-    0 6px 18px rgba(0, 0, 0, 0.55);
+    -2px -2px 0 #111111,
+    2px -2px 0 #111111,
+    -2px 2px 0 #111111,
+    2px 2px 0 #111111,
+    0 3px 0 #111111,
+    0 5px 14px rgba(0, 0, 0, 0.55);
 }
 
 .comic-stamp {

@@ -17,7 +17,7 @@ export function ComicOverlay({
   const showStartHint = !snapshot.playing && !snapshot.hasInteracted && snapshot.time < 0.2;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-10 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
       {/* Subtle radial iris vignette responding to dramatic tension */}
       <div
         className="absolute inset-0 transition-opacity duration-300"
@@ -33,7 +33,7 @@ export function ComicOverlay({
         className="absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: snapshot.panelFrame,
-          boxShadow: 'inset 0 0 0 18px #ece4d2, inset 0 0 0 24px #121215',
+          boxShadow: 'inset 0 0 0 12px #ece4d2, inset 0 0 0 16px #121215',
         }}
       />
 
@@ -50,15 +50,15 @@ export function ComicOverlay({
 
       {/* Optional play affordance positioned below the hero Escape Pod before first playback */}
       {showStartHint && (
-        <div className="pointer-events-auto absolute inset-x-0 bottom-[225px] flex justify-center">
+        <div className="pointer-events-auto absolute inset-x-0 bottom-[225px] flex justify-center px-4">
           <button
             type="button"
             onClick={onStartPlayback}
             aria-label="Play animated sequence with voiceover"
-            className="comic-stamp group flex items-center gap-3 border-[3px] border-[#111114] bg-[#f5b942] px-6 py-3 text-[#111114] transition-transform duration-150 hover:scale-[1.04] active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4efe6]"
+            className="comic-stamp group flex items-center gap-2.5 border-[3px] border-[#111114] bg-[#f5b942] px-5 py-2.5 text-[#111114] transition-transform duration-150 hover:scale-[1.04] active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4efe6]"
           >
-            <Play className="h-4.5 w-4.5 fill-[#111114]" aria-hidden="true" />
-            <span className="text-sm font-extrabold tracking-wide whitespace-nowrap">
+            <Play className="h-4 w-4 fill-[#111114]" aria-hidden="true" />
+            <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">
               Play Reel with Voiceover
             </span>
           </button>
@@ -68,13 +68,13 @@ export function ComicOverlay({
       {/* Diegetic bold comic captions synced to exact narration beats */}
       {showCaptions && snapshot.captionBefore + snapshot.captionHighlight + snapshot.captionAfter !== '' && (
         <div
-          className="absolute inset-x-0 flex justify-center px-6 transition-all duration-200"
+          className="absolute inset-x-0 flex justify-center px-5 transition-all duration-200"
           style={{
-            bottom: dockExpanded ? '144px' : '56px',
+            bottom: dockExpanded ? '148px' : '64px',
           }}
         >
           <p
-            className="comic-caption max-w-[min(820px,90vw)] text-center text-[clamp(1.2rem,2.4vw,1.95rem)] text-[#faf7f0]"
+            className="comic-caption max-w-[90%] text-center text-[clamp(0.78rem,1.95vh,1.02rem)] leading-snug text-[#faf7f0]"
             style={{ textWrap: 'balance' }}
           >
             {snapshot.captionBefore}

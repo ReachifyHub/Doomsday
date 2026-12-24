@@ -13,8 +13,8 @@ export const RemotionRoot: React.FC = () => {
       component={MainComposition}
       durationInFrames={DEFAULT_DURATION_IN_FRAMES}
       fps={DEFAULT_FPS}
-      width={1920}
-      height={1080}
+      width={1080}
+      height={1920}
     />
   );
 };

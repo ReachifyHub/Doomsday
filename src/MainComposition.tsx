@@ -109,8 +109,8 @@ export const MainComposition: React.FC = () => {
   const { width, height, fps } = useVideoConfig();
   const time = frame / fps;
 
-  // Responsive scale factor so Draft Preview (0.5x) matches Full HD (1.0x)
-  const uiScale = width / 1920;
+  // Responsive scale factor so Draft Preview (0.5x, 540x960) matches Full 9:16 Reel (1080x1920)
+  const uiScale = width / 1080;
 
   // Pure synchronous calculation of overlays & captions (zero per-frame setState)
   const { shot } = getActiveShot(time);
@@ -183,7 +183,7 @@ export const MainComposition: React.FC = () => {
         width={width}
         height={height}
         dpr={1}
-        camera={{ fov: 42, near: 0.1, far: 180, position: [6.2, 2.0, 9.2] }}
+        camera={{ fov: 50, near: 0.1, far: 180, position: [6.2, 2.0, 9.2] }}
         gl={{ antialias: true, preserveDrawingBuffer: true }}
       >
         <StageScene time={time} />
@@ -221,34 +221,34 @@ export const MainComposition: React.FC = () => {
         />
       )}
 
-      {/* Bold comic captions synced to exact narration beats */}
+      {/* Bold comic captions synced to exact narration beats in 9:16 Reel safe zone */}
       {hasCaption && (
         <div
           style={{
             position: 'absolute',
             left: 0,
             right: 0,
-            bottom: `${Math.round(76 * uiScale)}px`,
+            bottom: `${Math.round(210 * uiScale)}px`,
             display: 'flex',
             justifyContent: 'center',
-            paddingLeft: `${Math.round(48 * uiScale)}px`,
-            paddingRight: `${Math.round(48 * uiScale)}px`,
+            paddingLeft: `${Math.round(52 * uiScale)}px`,
+            paddingRight: `${Math.round(52 * uiScale)}px`,
             pointerEvents: 'none',
           }}
         >
           <p
             style={{
-              maxWidth: `${Math.round(1180 * uiScale)}px`,
+              maxWidth: `${Math.round(960 * uiScale)}px`,
               textAlign: 'center',
               fontFamily: '"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif',
               fontWeight: 800,
-              fontSize: `${Math.round(44 * uiScale)}px`,
-              lineHeight: 1.08,
+              fontSize: `${Math.round(36 * uiScale)}px`,
+              lineHeight: 1.15,
               letterSpacing: '-0.01em',
               color: '#faf7f0',
               margin: 0,
               textWrap: 'balance',
-              textShadow: `${-4 * uiScale}px ${-4 * uiScale}px 0 #111111, ${4 * uiScale}px ${-4 * uiScale}px 0 #111111, ${-4 * uiScale}px ${4 * uiScale}px 0 #111111, ${4 * uiScale}px ${4 * uiScale}px 0 #111111, 0 ${5 * uiScale}px 0 #111111, 0 ${8 * uiScale}px ${22 * uiScale}px rgba(0, 0, 0, 0.55)`,
+              textShadow: `${-2.5 * uiScale}px ${-2.5 * uiScale}px 0 #111111, ${2.5 * uiScale}px ${-2.5 * uiScale}px 0 #111111, ${-2.5 * uiScale}px ${2.5 * uiScale}px 0 #111111, ${2.5 * uiScale}px ${2.5 * uiScale}px 0 #111111, 0 ${3.5 * uiScale}px 0 #111111, 0 ${6 * uiScale}px ${16 * uiScale}px rgba(0, 0, 0, 0.6)`,
             }}
           >
             {caption.before}
