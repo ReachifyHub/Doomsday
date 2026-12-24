@@ -1,0 +1,7 @@
+{
+  "remotion": {
+    "entrypoint": "src/index.ts",
+    "composition_id": "DoomsdayReel",
+    "input_props": {}
+  }
+}

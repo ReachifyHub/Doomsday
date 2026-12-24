@@ -1,0 +1,6 @@
+{
+  "name": "Doomsday Reel",
+  "description": "An interactive 3D comic-halftone animated sequence synchronized to the Doomsday voiceover with dynamic camera choreography, shifting color palettes, and custom GLSL shaders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
